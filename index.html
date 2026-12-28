@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tests del temario</title>
+<meta name="claude:search" content="Tests y juegos para estudiar una oposición ferroviaria: igualdad, prevención de riesgos, derechos LGTBI, seguridad ferroviaria valenciana, reglamento de circulación y manual de operación. Se practica por artículos en un mapa con aspecto de plano de metro, con tests de años anteriores, simulacros con la penalización del examen, repaso de fallos y seis minijuegos. También: quiz de legislación, test de oposición, trivial de leyes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- El aspecto (colores, tamaños) vive en su propio archivo -->
+<link href="estilos.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Cabecera: título y menú. Cada enlace cambia el final de la dirección (#mapa, #test…) -->
+<header>
+  <h1>Tests del temario</h1>
+  <nav aria-label="Secciones">
+    <a href="#mapa">Mapa</a>
+    <a href="#test">Test</a>
+    <a href="#simulacro">Simulacro</a>
+    <a href="#juegos">Juegos</a>
+    <a href="#fallos">Fallos</a>
+  </nav>
+</header>
+
+<!-- Aquí dentro pinta JavaScript la sección elegida -->
+<main id="pantalla"></main>
+
+<!-- El orden importa: primero los datos, después el programa que los usa -->
+<script src="preguntas.js"></script>
+<script src="juegos-datos.js"></script>
+<script src="temario-reglamento.js"></script>
+<script src="temario-manual.js"></script>
+<script src="tests-anteriores.js"></script>
+<script src="app.js"></script>
+<script src="juegos.js"></script>
+<script>
+  // Todo está cargado: arrancamos. "claude.hot" solo existe en claude.ai y
+  // conserva la partida si la página se actualiza mientras está abierta.
+  const enCaliente = window.claude?.hot;
+  if (enCaliente?.ready) enCaliente.ready(arrancar);
+  else arrancar();
+</script>
+</body>
+</html>
